@@ -102,7 +102,7 @@ retained shape's gates run on the synthetic net alone.
 
 **The new cross-port bench signature is 5,617,906** at depth 13, single-threaded, `benchHashMB` 64 -
 identical on the archsimd/AVX2 and the scalar paths, and deterministic over three runs. Measured on the
-Legion (Windows, Go 1.26.x), 2026-10-30. The C++ and Rust ports must report the same number.
+A Windows laptop (Go 1.26.x), 2026-10-30. The C++ and Rust ports must report the same number.
 
 **What had to be remeasured, and why each one is not a weakening.** Three gates' expected values belong to
 the shipped net, so swapping the net moved all three:

@@ -92,7 +92,7 @@ below is the screened file; the unscreened one it replaced was 3,244 lines, 155,
 tone), `README.md` (*Opening book* and the licence paragraph), `CLAUDE.md` (*Opening book*),
 `engine/book_embed.go` and `engine/book.go` comments.
 
-## Evidence (Legion, Windows 11, 2026-10-30)
+## Evidence (a Windows 11 laptop, 2026-10-30)
 
 `go test ./...` green; `golangci-lint` 2.12.2 — 0 issues; **bench 5,617,906 nodes** at depth 13
 single-threaded on **both** the `GOEXPERIMENT=simd` (AVX2) and the scalar builds. The bench cannot move:

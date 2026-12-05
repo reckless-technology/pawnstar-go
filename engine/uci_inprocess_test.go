@@ -763,7 +763,7 @@ func TestLoadOpeningBookMalformedLines(t *testing.T) {
 // g1, and once the search moved the c1 rook away the generator emitted e1c1 and makeMove moved a rook
 // from an empty a1 - "panic: runtime error: index out of range [255] with length 6" in removePiece, at
 // depth 8, on the eleventh of sixteen positions driven over UCI (an access violation in the C++ engine,
-// where the issue was filed). A warm table is not needed: measured on LEGION5I (Windows 11) on
+// where the issue was filed). A warm table is not needed: measured on a Windows 11 laptop on
 // 2026-11-06 with the published binaries at depth 8, pawnstar-go 2.1.0 died with that panic, removePiece
 // called from makeMove, in 3 of 3 runs after these same warming searches and in 5 of 5 on this FEN alone
 // from a fresh process; 2.2.0 survived both. The rights are dropped at the parse now, so what this
