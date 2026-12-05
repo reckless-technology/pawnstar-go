@@ -37,7 +37,7 @@ shipped net happily and so passed while testing the wrong thing.
 
 ## The refresh rule, and breaking it to prove the test
 
-A perspective may be diffed only while its bank, its square flip and its colour flip all stay put.
+A perspective may be diffed only while its bank, its square flip and its color flip all stay put.
 The three live together in the comparable `perspective` struct and are compared whole
 (`nnue.NeedsRefresh`), because on the mirrored map a king stepping **d1 → e1 keeps bucket 3** — files 3
 and 4 both mirror to file 3 — while every feature row that perspective reads moves.

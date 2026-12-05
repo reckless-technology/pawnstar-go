@@ -83,7 +83,7 @@ Run as a UCI engine — point any UCI-compatible GUI (Arena, Cute Chess, and the
 ./pawnstar-go             # interactive UCI session (pawnstar-go.exe on Windows)
 ```
 
-No files need to sit beside it: both the NNUE network and the opening book are compiled into the binary (`go:embed`), so the single executable is the whole engine. It prints one banner line, `Pawnstar (Go) — UCI compatible chess engine`, before the handshake; a GUI ignores it. The only command-line argument it recognizes is `--license` (`--licence`, `-license`, `-licence`), which prints the license and the third-party notices and exits — anything else on the command line is ignored, since the engine takes its configuration from UCI and the environment.
+No files need to sit beside it: both the NNUE network and the opening book are compiled into the binary (`go:embed`), so the single executable is the whole engine. It prints one banner line, `Pawnstar (Go) — UCI compatible chess engine`, before the handshake; a GUI ignores it. The only command-line argument it recognizes is `--license` (`--license`, `-license`, `-license`), which prints the license and the third-party notices and exits — anything else on the command line is ignored, since the engine takes its configuration from UCI and the environment.
 
 `PAWNSTAR_THREADS`, read once at startup, sets the initial Lazy SMP thread count; unset or not a positive integer, the default is every logical CPU. A GUI can override it at any time with `setoption name Threads`.
 

@@ -41,7 +41,7 @@ const (
 // than the header CRC. Returns the path written.
 //
 // crc64.ECMA with Go's hash/crc64 already IS CRC-64/XZ — Update complements the running value on
-// entry and on return, so the all-ones init and final XOR the catalogue calls for are applied for
+// entry and on return, so the all-ones init and final XOR the catalog calls for are applied for
 // you. Adding them by hand double-complements both (see TestCrc64XZCheckValue in engine/nnue).
 func writeIncompatibleNet(t *testing.T) string {
 	t.Helper()

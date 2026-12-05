@@ -36,7 +36,7 @@ func (game *Game) HandleCommand(line string) bool {
 	case "isready":
 		fmt.Println("readyok")
 	case "license":
-		// Printing only - no engine state is read or written. See engine/licence.go.
+		// Printing only - no engine state is read or written. See engine/license.go.
 		handleUciLicense()
 	case "setoption":
 		game.handleUciSetOption(fields[1:])

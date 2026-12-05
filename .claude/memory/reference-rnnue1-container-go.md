@@ -30,7 +30,7 @@ func crc64XZ(data []byte) uint64 { return crc64.Checksum(data, crcTable) } // co
 
 | Expression over `"123456789"` | Value |
 |---|---|
-| `crc64.Checksum(d, t)` — and `crc64.Update(0, t, d)` | `0x995DC9BBDF1939FA` ✅ the catalogue check value |
+| `crc64.Checksum(d, t)` — and `crc64.Update(0, t, d)` | `0x995DC9BBDF1939FA` ✅ the catalog check value |
 | `crc64.Update(^uint64(0), t, d) ^ ^uint64(0)` | `0x2B9C7EE4E2780C8A` ❌ double-complemented |
 | `crc64.Update(^uint64(0), t, d)` | `0xD463811B1D87F375` ❌ |
 

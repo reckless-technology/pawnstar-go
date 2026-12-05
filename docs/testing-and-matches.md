@@ -34,7 +34,7 @@ Perft (move generation only) runs at ~200 Mnps single-threaded (start position) 
 ## Running a match on hosted runners
 
 `.github/workflows/match.yml` plays a candidate against a baseline on GitHub-hosted `ubuntu-24.04` runners, so a match
-needs no private-runner time. It is manual only (`workflow_dispatch`) and a **caller** of the organisation's
+needs no private-runner time. It is manual only (`workflow_dispatch`) and a **caller** of the organization's
 shared workflow, `reckless-technology/pawnstar/.github/workflows/match-core.yml`, which does fastchess, the plan, the
 chunk matrix and the pool; its guide is `docs/match-core.md` in that repository, at the commit the `uses:` line names
 (a full SHA, never a branch: the core checks its tools out at the commit it was called at). Run it:
@@ -50,7 +50,7 @@ are resolved to commits once, built with `make build` (so `GOEXPERIMENT=simd` an
 and handed to the core as one artifact with a `manifest.json`: the two binaries, the pinned opening set and each side's
 options (`Threads=1` from the core, `GOMAXPROCS=1` in the environment as `tools/sprt.sh` has it, `OwnBook=false`,
 `EvalFile=<embedded>`, since this port compares binaries and each carries its net). The pooled result, with the
-opening-corrected Elo and a 95 % bar, is in the run's job summary. **Mind the shared budget**: the organisation's public
+opening-corrected Elo and a 95 % bar, is in the run's job summary. **Mind the shared budget**: the organization's public
 repositories share about 60 hosted jobs and the core runs up to 40 chunks at once, so a smoke test wants `chunks=4`. A
 hosted CPU model is not fixed, so a time-control match is fair within a chunk and only approximately comparable between
 runs; a fixed-depth match is deterministic. There is no `-sprt` here: a sequential test cannot be split across chunks, so
@@ -59,4 +59,4 @@ a serial SPRT is still `tools/sprt.sh`. Dispatching needs the file on `main`; a 
 
 ## Playing test games
 
-`game.py` (in the sibling Rust repo) orchestrates a UCI game between pawnstar-go and pawnstar-rs, building both engines automatically. Time control and colours are configured at the top of the file.
+`game.py` (in the sibling Rust repo) orchestrates a UCI game between pawnstar-go and pawnstar-rs, building both engines automatically. Time control and colors are configured at the top of the file.
