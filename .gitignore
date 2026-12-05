@@ -5,6 +5,8 @@ pawnstar-go_*
 __debug_bin*
 pawnstar-go-baseline
 .claude/worktrees/
+# Claude Code's per-machine permission allow-list
+.claude/settings.json
 # fastchess SPRT artifacts
 config.json
 *.pgn
