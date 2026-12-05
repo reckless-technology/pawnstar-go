@@ -1,7 +1,8 @@
 # Third-party notices
 
-Pawnstar-Go is free software under the **GNU General Public License, version 3** (see
-[LICENSE](LICENSE), and <https://www.gnu.org/licenses/gpl-3.0.html>), and comes with **no warranty**.
+Pawnstar-Go is free software, distributed under the **GNU General Public License, version 3 only** (see
+[LICENSE](LICENSE), and <https://www.gnu.org/licenses/gpl-3.0.html>); it is not licensed under any later
+version, and it comes with **no warranty**.
 That license covers the engine's own code. This file records the third-party material distributed with
 it, and the notices that material obliges.
 

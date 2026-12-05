@@ -44,7 +44,7 @@ func TestLicenseCommandPrintsTheNotice(t *testing.T) {
 	})
 	flat := collapse(out)
 	wants := []string{
-		"GNU General Public License, version 3",
+		"GNU General Public License, version 3 only",
 		"NO WARRANTY",
 		"THIRD-PARTY-NOTICES.md",
 		"trained entirely on Leela Chess Zero self-play training data",
@@ -77,6 +77,12 @@ func TestLicenseCommandPrintsTheNotice(t *testing.T) {
 	for _, want := range append(wants, licenseAttributionLines...) {
 		if !strings.Contains(flat, collapse(want)) {
 			t.Errorf("`license` did not print %q", want)
+		}
+		// The license is version 3 only, never "or later": the notice must say so and must not offer a later version.
+		for _, banned := range []string{"or later", "or (at your option) any later version"} {
+			if strings.Contains(flat, banned) {
+				t.Errorf("`license` offers a later version: found %q", banned)
+			}
 		}
 	}
 	// A notice that still said "TSCP" would be the exact defect this replaced.
@@ -119,6 +125,20 @@ func TestLicenseNoticeAgreesWithTheNoticesFile(t *testing.T) {
 		}
 		if !strings.Contains(printed, flat) {
 			t.Errorf("the printed notice does not carry %q", want)
+		}
+	}
+	// The project's own license is version 3 only, in both the printed notice and the file.
+	for _, want := range []string{"GNU General Public License, version 3 only", "not licensed under any later version"} {
+		if !strings.Contains(file, collapse(want)) {
+			t.Errorf("THIRD-PARTY-NOTICES.md does not carry %q", want)
+		}
+	}
+	if !strings.Contains(printed, collapse("GNU General Public License, version 3 only")) {
+		t.Errorf("the printed notice does not carry %q", "GNU General Public License, version 3 only")
+	}
+	for _, banned := range []string{"or later", "or (at your option) any later version"} {
+		if strings.Contains(file, banned) || strings.Contains(printed, banned) {
+			t.Errorf("the license notice offers a later version: found %q", banned)
 		}
 	}
 }
