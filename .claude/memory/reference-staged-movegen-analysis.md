@@ -1,6 +1,6 @@
 ---
 name: reference-staged-movegen-analysis
-description: "Staged move generation analysed and REJECTED for pawnstar (legal-movegen cost structure); the one sound design if ever revisited + how to bound the prize first"
+description: "Staged move generation analyzed and REJECTED for pawnstar (legal-movegen cost structure); the one sound design if ever revisited + how to bound the prize first"
 metadata:
   type: reference
 ---

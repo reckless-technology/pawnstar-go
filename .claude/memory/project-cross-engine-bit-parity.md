@@ -56,7 +56,7 @@ before it starts it (startThinking before spawning; SetPosition/newGameFromFen/r
 callers — every direct caller already set the position first). Race-free because nothing on a search
 thread ever writes false: a stop landing before the worker starts, during, or after is seen or finds the
 search over; helpers inherit the flag. After: 0 hangs in 5,000 stops + 200 quits per engine. The rule
-generalises the ponder lesson above: a flag the UCI thread sets must never be cleared by a search thread.
+generalizes the ponder lesson above: a flag the UCI thread sets must never be cleared by a search thread.
 (2) C++ `go depth abc` reached std::stoi and terminated the engine; Rust read it as 0 (atoi); Go set the
 keyword's mode with a stale value (`go nodes abc` = an UNBOUNDED search). Now one rule in all three: a
 numeric UCI value must be a whole integer (C++ ParseInteger on from_chars, Rust parse_integer =
@@ -115,7 +115,7 @@ concurrent games; 512 MB an engine would be 14 GB of tables on a 12 GB machine, 
 notice because the harness pins `--hash 16`).
 
 **Why years of bench parity could not see it, which is the part to remember: `bench` pins
-`benchHashMB` = 64 in all three.** The one gate guarding three-way parity normalised away the only
+`benchHashMB` = 64 in all three.** The one gate guarding three-way parity normalized away the only
 variable that differed - *a gate that controls for a difference cannot detect it*. Two rules came out of
 it, and both are now enforced rather than written down: every cross-port node count is reported with the
 `Hash` value printed beside it (`claude-skills/reckless-nnue/scripts/node-count-signature.sh`, where
@@ -130,7 +130,7 @@ in its own suite now: `TestUCIHandshakeInProcess` here, `test_uci_commands` in C
 `case "searchmoves"` did `append(tc.searchMoves, args[i+1:]...)` then `i = len(args)`, so
 `go searchmoves e2e4 depth 10` set **no depth limit at all** and the search ran to depth 18 (its own
 stability exit) where the C++ `kCollectMoves` and the Rust `State::CollectMoves` stopped at 10. The move
-list now ends at the next recognised `go` keyword (`goKeywords`/`isGoKeyword`), which is what both other
+list now ends at the next recognized `go` keyword (`goKeywords`/`isGoKeyword`), which is what both other
 ports already did, `searchmoves` included as a terminator so a second one accumulates. Nothing caught
 it: `engine/uci_test.go`'s SearchMoves case sends exactly that line and asserts only the bestmove, which
 the bug leaves right. `TestUCIGoSearchMovesStopsAtTheNextKeyword` now pins the keyword rule and the

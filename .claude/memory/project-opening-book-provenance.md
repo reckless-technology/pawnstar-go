@@ -59,7 +59,7 @@ below is the screened file; the unscreened one it replaced was 3,244 lines, 155,
   once; candidates are stored with repeats, so a uniform pick is frequency-weighted by lines.
 - **Format and parser unchanged**: one line per pruned tree leaf in coordinate notation, `#` to end of
   line a comment. The screened book **does** carry `?` moves - 922 of its 3,328 lines - and
-  `loadOpeningBook` honours the marker: such a move is replayed so the rest of the line parses but is
+  `loadOpeningBook` honors the marker: such a move is replayed so the rest of the line parses but is
   never offered, which is why the 84 engine-chosen lines exist (a position whose every move is marked
   would drop the engine out of book, silently).
 - The header names **C++ identifiers and paths** (`OpeningBook::ParseLineOfPlay`, `tools/make_book.cpp`,
@@ -78,8 +78,8 @@ below is the screened file; the unscreened one it replaced was 3,244 lines, 155,
   `filter_book` would silently ship every move the database offered), that the file distinguishes the
   engine's own moves from the database's (the header's CC0 claim covers the database's lines, not those),
   and that every position a line continues from still offers a selectable move.
-- `TestLicenceCommandPrintsTheNotice` and `TestLicenceNoticeAgreesWithTheNoticesFile`
-  (`engine/licence_test.go`) hold the same claims to the printed notice and to
+- `TestLicenseCommandPrintsTheNotice` and `TestLicenseNoticeAgreesWithTheNoticesFile`
+  (`engine/license_test.go`) hold the same claims to the printed notice and to
   `THIRD-PARTY-NOTICES.md`. The printed notice must contain no `TSCP`/`Kerrigan`; the markdown file
   deliberately *does*, in the paragraph recording why the book was replaced.
 - The `Makefile`'s `book` target names both tests. A focused `-run` union **silently skips what it does
@@ -87,9 +87,9 @@ below is the screened file; the unscreened one it replaced was 3,244 lines, 155,
 
 ## Where the prose lives
 
-`engine/licence.go` (the five-line replacement, shared word for word with the other ports),
+`engine/license.go` (the five-line replacement, shared word for word with the other ports),
 `THIRD-PARTY-NOTICES.md` (its own section, written as the courtesy it is, matching the ODbL section's
-tone), `README.md` (*Opening book* and the licence paragraph), `CLAUDE.md` (*Opening book*),
+tone), `README.md` (*Opening book* and the license paragraph), `CLAUDE.md` (*Opening book*),
 `engine/book_embed.go` and `engine/book.go` comments.
 
 ## Evidence (a Windows 11 laptop, 2026-10-30)

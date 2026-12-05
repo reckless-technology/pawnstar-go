@@ -13,7 +13,7 @@ import (
 )
 
 // wantsLicense reports whether the command line asks for the license notice - the same text the
-// `license` UCI command prints (engine/licence.go), which is where it lives: the net is embedded, so a
+// `license` UCI command prints (engine/license.go), which is where it lives: the net is embedded, so a
 // release binary carries an ODbL Produced Work while carrying no file from the source tree, and the
 // notice has to be reachable both from a GUI's UCI session and from a bare command line.
 //

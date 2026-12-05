@@ -2,7 +2,7 @@
 
 Pawnstar-Go is free software under the **GNU General Public License, version 3** (see
 [LICENSE](LICENSE), and <https://www.gnu.org/licenses/gpl-3.0.html>), and comes with **no warranty**.
-That licence covers the engine's own code. This file records the third-party material distributed with
+That license covers the engine's own code. This file records the third-party material distributed with
 it, and the notices that material obliges.
 
 The module has **no third-party code dependencies at all**: [go.mod](go.mod) declares none, there is no
@@ -10,7 +10,7 @@ The module has **no third-party code dependencies at all**: [go.mod](go.mod) dec
 `go list -deps ./...` resolves to this module's own three packages plus the standard library. So
 everything below is about **data** shipped in this repository and in its release binaries.
 
-**Why this file differs from the C++ engine's.** `pawnstar`'s notices carry bullet's MIT licence,
+**Why this file differs from the C++ engine's.** `pawnstar`'s notices carry bullet's MIT license,
 because that repository redistributes two trainer files adapted from bullet's own example. Neither file
 is here - this port carries no trainer at all, and `tools/` holds only shell and PowerShell scripts.
 Where the Go source names bullet, it is a comment describing arithmetic this code must match (the
@@ -33,8 +33,8 @@ That archive is published under the **Open Database License 1.0**, with its cont
 |---|---|
 | Source | Leela Chess Zero self-play training data |
 | Source home | <https://storage.lczero.org/files/training_data/> |
-| Database licence | `ODbL-1.0`, <http://opendatacommons.org/licenses/odbl/1.0/> |
-| Contents licence | `DbCL-1.0`, <http://opendatacommons.org/licenses/dbcl/1.0/> |
+| Database license | `ODbL-1.0`, <http://opendatacommons.org/licenses/odbl/1.0/> |
+| Contents license | `DbCL-1.0`, <http://opendatacommons.org/licenses/dbcl/1.0/> |
 | Runs used for v20 | `test91` (62.83% of the training pool) and `test60` (37.17%) |
 
 A trained network is an ODbL **Produced Work**. Distributing one obliges a notice naming the source,
@@ -56,12 +56,12 @@ shard's provenance sidecar, one per run, reproduced here verbatim but for the ru
 Two things worth stating plainly, because both are easy to get wrong in either direction:
 
 - **The obligation is the notice.** ODbL requires that a Produced Work distributed from the database
-  carry a notice naming the source and its licence. It does **not** require the network itself to be
+  carry a notice naming the source and its license. It does **not** require the network itself to be
   licensed under ODbL, and `pawnstar-v20.bin` is not offered under ODbL.
 - **Training a network with GPLv3 code does not make the network GPLv3.** The engine, the trainer and
   the extraction tools are GPLv3; the network is a set of weights those tools produced from
-  third-party data, and a program's licence does not reach the data it processes. The network is
-  distributed under this project's own licence, by choice rather than by obligation.
+  third-party data, and a program's license does not reach the data it processes. The network is
+  distributed under this project's own license, by choice rather than by obligation.
 
 Neither point is a grant or a disclaimer of anything: it is a statement of which obligation this file
 discharges. Nothing here enlarges or narrows the Open Database License, whose own text at the URL above
@@ -77,8 +77,8 @@ downloader has. Four places therefore carry the notice:
 - this file, in the source tree;
 - the documentation bundle each release ships (`pawnstar-go-<version>-docs.zip`), which includes it;
 - the engine itself: the **`license` UCI command** prints a condensed form of everything in this file
-  (`engine/licence.go`), so it is reachable from inside any GUI's UCI session. The wording is shared
-  with `pawnstar`, `pawnstar-rs` and `trebuchet`, and `TestLicenceNoticeAgreesWithTheNoticesFile` holds
+  (`engine/license.go`), so it is reachable from inside any GUI's UCI session. The wording is shared
+  with `pawnstar`, `pawnstar-rs` and `trebuchet`, and `TestLicenseNoticeAgreesWithTheNoticesFile` holds
   the condensed form and this file to each other;
 - the command line: `pawnstar-go --license` prints the same text, from the same place.
 
@@ -109,9 +109,9 @@ The book is compiled into every binary this repository distributes
 ([engine/book_embed.go](engine/book_embed.go), a `go:embed` directive), so, like the network, it goes
 wherever the executable goes — and no release publishes a source tarball. The `license` UCI command and
 `pawnstar-go --license` therefore print this provenance too, from the single copy in
-`engine/licence.go`.
+`engine/license.go`.
 
-That matters here for a reason worth recording. **The book this replaced did not have a licence anybody
+That matters here for a reason worth recording. **The book this replaced did not have a license anybody
 could point to.** It was derived from TSCP's `book.txt` and was described throughout this repository as
 public domain; TSCP is Copyright 1997 Tom Kerrigan, and the only permission ever located for it was an
 informal 2002 email allowing use "as long as you're not making any money off of it" — a non-commercial

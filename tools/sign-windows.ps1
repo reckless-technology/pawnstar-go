@@ -12,7 +12,7 @@
 #
 # Every signing spends the SSL.com account's allowance: the release signs only in a run that publishes, and only the
 # files it ships. The environment, the organization secrets: ESIGNER_USERNAME, ESIGNER_PASSWORD, ESIGNER_TOTP_SECRET
-# (the enrolment's OTP secret, so no one need be at a phone) and, where the account holds several certificates,
+# (the enrollment's OTP secret, so no one need be at a phone) and, where the account holds several certificates,
 # ESIGNER_CREDENTIAL_ID; RECKLESS_CODESIGNTOOL is the folder the release unpacked CodeSignTool into. The tool's own Java
 # runs its jar from that folder - not CodeSignTool.bat, since cmd.exe mangles a password holding % ^ & ! or a quote.
 param([switch] $Check, [Parameter(ValueFromRemainingArguments = $true)] [string[]] $Files)

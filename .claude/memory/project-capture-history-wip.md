@@ -41,12 +41,12 @@ v0.1.166 was released earlier this session (release pipeline verified end-to-end
 history `counts[maxPly][4096]` with a standard **butterfly table `counts[2][4096]` keyed by
 side-to-move** (from-to). Rationale: per-ply fragments the cross-tree statistics history exists to
 pool — sparse near the root where positions are coherent, saturated-but-unselective deep; ply parity
-was only working as an accidental colour proxy (and null-move subtrees flip parity, contaminating it) —
-the butterfly makes colour explicit. 32× smaller (1 MiB → 32 KB/thread). **Coupled change (required):**
+was only working as an accidental color proxy (and null-move subtrees flip parity, contaminating it) —
+the butterfly makes color explicit. 32× smaller (1 MiB → 32 KB/thread). **Coupled change (required):**
 the LMR tier-3 gate `history.count(ply,m)==0` loses meaning post-pooling; replace with a pure lateness
 gate extending the doubling ladder: −1 at i>3 (depth>2), −2 at i>6 (depth>3), **−3 at i>12** (inside
-the depth>3 branch). Go: historyTable→[2][4096]uint32, recordGoodMove/count take stm colour
-(ss.currentPosition().colorToMove); C++ mirror: kTableSize=2*4096, RecordGoodMove/GetCount take colour.
+the depth>3 branch). Go: historyTable→[2][4096]uint32, recordGoodMove/count take stm color
+(ss.currentPosition().colorToMove); C++ mirror: kTableSize=2*4096, RecordGoodMove/GetCount take color.
 Same workflow: implement both engines on the settled base (after the variant-2 verdict), verify
 bit-identical bench signature + depth-12 PAWNSTAR_BENCH_DEBUG, SPRT [0,5] at 10+0.1 vs the new baseline.
 
@@ -140,4 +140,4 @@ mirror in C++). (5) MIRROR in C++ Pawnstar (same recordGood change) to preserve 
 both engines at the new signature with PAWNSTAR_BENCH_DEBUG line-for-line. (6) `make check`, commit both
 (Go push ok; C++ commit, push when told). Remove bkprobe_test.go + pawnstar-go-cand wrapper, or keep the
 probe driver. Optionally SPRT the node-cheaper no-malus variant first — it MIGHT gain more. Full names
-per the organisation's `reckless-working-practice` skill (`reckless-technology/claude-skills`, skill `reckless-working-practice`).
+per the organization's `reckless-working-practice` skill (`reckless-technology/claude-skills`, skill `reckless-working-practice`).
